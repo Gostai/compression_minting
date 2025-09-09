@@ -1,0 +1,30 @@
+[toolchain]
+
+[features]
+skip-lint = false
+seeds = false
+
+[programs.localnet]
+compression_minting = "CX3PSnSX55d31ZfwKN4QHkeU5Xx3BXYRHEF1MstAYYRT"
+
+[registry]
+url = "https://api.apr.dev"
+
+[provider]
+cluster = "localnet"
+wallet = "~/.config/solana/id.json"
+
+[scripts]
+test = "yarn run ts-mocha -p ./tsconfig.json -t 1000000 tests/**/*.ts"
+
+
+[test]
+startup_wait = 20000
+
+[[test.genesis]]
+address = "noopb9bkMVfRPU8AsbpTUg8AQkHtKwMYZiFUjNRtMmV"
+program = "./test_programs/noop.so"
+
+[[test.genesis]]
+address = "cmtDvXumGCrqC1Age74AVPhSRVXJMd8PJS91L8KbNCK"
+program = "./test_programs/spl-compess.so"
